@@ -99,24 +99,42 @@ function consultarGeneral() {
 }
 
 // Cambiar entre Catálogo, Repuestos, Servicio Técnico y Conócenos
-function cambiarVista(vista) {
+function cambiarVista(vista, hacerScroll = true) {
   const vistas = {
     catalogo: document.getElementById("vista-catalogo"),
     repuestos: document.getElementById("vista-repuestos"),
     servicio: document.getElementById("vista-servicio"),
     conocenos: document.getElementById("vista-conocenos")
   };
+
+  const vistaValida = vistas[vista] ? vista : "catalogo";
   const navTabs = document.querySelectorAll(".nav-tab");
 
   navTabs.forEach(tab => {
-    tab.classList.toggle("active", tab.dataset.vista === vista);
+    tab.classList.toggle("active", tab.dataset.vista === vistaValida);
   });
 
   Object.keys(vistas).forEach(clave => {
-    vistas[clave].classList.toggle("hidden", clave !== vista);
+    if (vistas[clave]) {
+      vistas[clave].classList.toggle("hidden", clave !== vistaValida);
+    }
   });
 
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  localStorage.setItem("ifox_vista_actual", vistaValida);
+  if (window.location.hash !== `#${vistaValida}`) {
+    history.replaceState(null, "", `#${vistaValida}`);
+  }
+
+  if (hacerScroll) {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+function restaurarVistaGuardada() {
+  const hashVista = window.location.hash.replace("#", "").trim();
+  const vistaGuardada = localStorage.getItem("ifox_vista_actual");
+  const vistaInicial = hashVista || vistaGuardada || "catalogo";
+  cambiarVista(vistaInicial, false);
 }
 
 // Cotizador de Servicio Técnico por WhatsApp
@@ -810,3 +828,4 @@ actualizarBarraComparar();
 mostrarProductos();
 cargarModelosRepuestos();
 mostrarRepuestos();
+restaurarVistaGuardada();
