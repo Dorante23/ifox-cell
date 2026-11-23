@@ -226,10 +226,11 @@
   width: 100%;
   max-width: 720px;
   max-height: 90vh;
-  overflow-y: auto;
+  overflow: hidden;
   border-radius: 16px;
   display: grid;
   grid-template-columns: 1fr 1fr;
+  align-items: stretch;
   position: relative;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
 }
@@ -246,34 +247,33 @@
   color: white;
   font-size: 1.3rem;
   cursor: pointer;
-  z-index: 10;
+  z-index: 15;
 }
 
-/* Aviso flotante oculto en computadora */
 .mobile-scroll-toast {
   display: none;
 }
 
-/* Vista normal para fotos horizontales o cuadradas */
+/* Vista normal: llena el cuadro completo sin espacios vacíos */
 .modal-img {
   background: #0f172a;
-  min-height: 280px;
+  height: 0;
+  min-height: 100%;
   overflow: hidden;
-  display: grid;
-  place-items: center;
+  display: block;
 }
 
 .modal-img img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
 
-/* Vista deslizable SOLO para fotos largas/verticales */
+/* Vista deslizable para fotos verticales: iguala la altura exacta del texto */
 .modal-img.scrollable {
-  display: block;
-  height: 430px;
-  max-height: 85vh;
+  height: 0;
+  min-height: 100%;
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-width: thin;
@@ -306,20 +306,23 @@
   padding: 24px;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 12px;
+  overflow-y: auto;
 }
 
 @media (max-width: 640px) {
   .modal-box {
     display: flex;
     flex-direction: column;
+    overflow-y: auto;
   }
 
   .modal-img {
     width: 100%;
-    height: 280px;
-    min-height: 280px;
-    max-height: 280px;
+    height: 300px;
+    min-height: 300px;
+    max-height: 300px;
     flex-shrink: 0;
   }
 
@@ -330,10 +333,9 @@
   }
 
   .modal-img.scrollable {
-    display: block;
-    height: 290px;
-    min-height: 290px;
-    max-height: 290px;
+    height: 350px;
+    min-height: 350px;
+    max-height: 350px;
     overflow-y: auto;
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
@@ -345,7 +347,6 @@
     display: block;
   }
 
-  /* Aviso emergente de 5s solo en teléfonos */
   .mobile-scroll-toast {
     display: flex;
     align-items: center;
@@ -353,14 +354,14 @@
     position: absolute;
     top: 14px;
     left: 14px;
-    background: rgba(15, 23, 42, 0.86);
+    background: rgba(15, 23, 42, 0.88);
     color: #ffffff;
     font-size: 0.76rem;
     font-weight: 600;
     padding: 7px 12px;
     border-radius: 99px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     z-index: 12;
     pointer-events: none;
     opacity: 1;
@@ -830,14 +831,12 @@
     padding: 14px;
   }
 
-  /* Menos margen lateral en el header para darle espacio a los 4 módulos */
   header > div,
   .header-content {
     padding-left: 10px !important;
     padding-right: 10px !important;
   }
 
-  /* Los 4 módulos superiores centrados y encajados en una sola fila */
   header .nav-tabs,
   .nav-tabs {
     display: flex !important;
@@ -867,7 +866,6 @@
     font-size: 0.66rem !important;
   }
 
-  /* Contenedor de filtros al 100% */
   .filters-wrapper {
     width: 100% !important;
     max-width: 100vw !important;
@@ -877,7 +875,6 @@
     align-items: stretch !important;
   }
 
-  /* Filtros de categorías y repuestos deslizables en 1 sola línea */
   .categories {
     display: flex !important;
     flex-wrap: nowrap !important;
@@ -899,7 +896,6 @@
     white-space: nowrap !important;
   }
 
-  /* Selector de modelo y buscador en Repuestos al 100% */
   .repuestos-selector-wrap {
     flex-direction: column;
     align-items: stretch;
@@ -915,7 +911,6 @@
     box-sizing: border-box;
   }
 
-  /* 1 columna en móviles */
   .product-grid {
     grid-template-columns: 1fr !important;
     gap: 16px !important;

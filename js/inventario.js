@@ -636,5 +636,59 @@ const REPUESTOS_IFOX = [
     nombre: "Módulo Cámara Trasera Triple iPhone 16 Pro Max",
     precio: 0,
     imagen: "assets/img/camara-trasera-iphone16promax.jpeg"
+  },
+  {
+    id: 155,
+    modelo: "iPhone 14 Pro Max",
+    tipo: "Flex",
+    calidad: "Original Extraída",
+    nombre: "Bobina de Carga Inalámbrica con Botones iPhone 14 Pro Max",
+    precio: 0,
+    imagen: "assets/img/bobina-botones-iphone14promax.jpeg"
+  },
+  {
+    id: 156,
+    modelo: "iPhone 14 Pro Max",
+    tipo: "Cámara",
+    calidad: "Original Extraída",
+    nombre: "Cámara Frontal + Módulo Face ID iPhone 14 Pro Max",
+    precio: 0,
+    imagen: "assets/img/camara-frontal-iphone14promax.jpeg"
+  },
+  {
+    id: 157,
+    modelo: "iPhone 14 Pro Max",
+    tipo: "Batería",
+    calidad: "Original Extraída",
+    nombre: "Batería iPhone 14 Pro Max",
+    precio: 0,
+    imagen: "assets/img/bateria-iphone14promax.jpeg"
+  },
+  {
+    id: 158,
+    modelo: "iPhone 14 Pro Max",
+    tipo: "Flex",
+    calidad: "Original Extraído",
+    nombre: "Flex de Carga iPhone 14 Pro Max",
+    precio: 0,
+    imagen: "assets/img/flex-carga-iphone14promax.jpeg"
+  },
+  {
+    id: 159,
+    modelo: "iPhone 14 Pro Max",
+    tipo: "Altavoz",
+    calidad: "Original Extraído",
+    nombre: "Altavoz Inferior / Bocina iPhone 14 Pro Max",
+    precio: 0,
+    imagen: "assets/img/altavoz-iphone14promax.jpeg"
+  },
+  {
+    id: 160,
+    modelo: "iPhone 14 Pro Max",
+    tipo: "Cámara",
+    calidad: "Original Extraída",
+    nombre: "Módulo Cámara Trasera Triple iPhone 14 Pro Max",
+    precio: 0,
+    imagen: "assets/img/camara-trasera-iphone14promax.jpeg"
   }
 ];

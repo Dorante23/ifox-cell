@@ -362,7 +362,7 @@ function abrirModalRepuesto(id) {
 
   modalContent.innerHTML = `
     <button type="button" class="modal-close" onclick="cerrarModal()" aria-label="Cerrar">&times;</button>
-    <div class="modal-img" style="background: ${rep.imagen ? "#1e293b" : "#f8fafc"};">
+    <div class="modal-img" style="background: ${rep.imagen ? "#0f172a" : "#f8fafc"};">
       ${contenidoImg}
     </div>
     <div class="modal-details">
@@ -388,10 +388,7 @@ function abrirModalRepuesto(id) {
   `;
 
   productModal.classList.add("open");
-  const imgModal = modalContent.querySelector(".modal-img img");
-  if (imgModal && imgModal.complete && imgModal.naturalWidth > 0) {
-    configurarScrollImagenModal(imgModal);
-  }
+  activarDeteccionModal();
 }
 
 function cotizarRepuestoInstalado(id) {
@@ -596,10 +593,7 @@ function abrirModal(id) {
   `;
 
   productModal.classList.add("open");
-  const imgModal = modalContent.querySelector(".modal-img img");
-  if (imgModal && imgModal.complete && imgModal.naturalWidth > 0) {
-    configurarScrollImagenModal(imgModal);
-  }
+  activarDeteccionModal();
 }
 
 function cerrarModal() {
@@ -773,16 +767,21 @@ cartOverlay.addEventListener("click", (e) => {
 function configurarScrollImagenModal(img) {
   const box = img.closest(".modal-img");
   const modalBox = img.closest(".modal-box");
-  if (!box || !modalBox) return;
+  if (!box || !modalBox || !img.naturalWidth) return;
 
-  const esFotoVertical = img.naturalHeight > img.naturalWidth * 1.05;
-  box.classList.toggle("scrollable", esFotoVertical);
+  const proporcionImagen = img.naturalHeight / img.naturalWidth;
+  const anchoCaja = box.clientWidth || (window.innerWidth <= 640 ? window.innerWidth - 32 : 360);
+  const altoCaja = box.clientHeight || (window.innerWidth <= 640 ? 300 : 380);
+  const proporcionCaja = altoCaja / anchoCaja;
+  const necesitaScroll = proporcionImagen > proporcionCaja * 1.05;
+
+  box.classList.toggle("scrollable", necesitaScroll);
   box.scrollTop = 0;
 
   const avisoPrevio = modalBox.querySelector(".mobile-scroll-toast");
   if (avisoPrevio) avisoPrevio.remove();
 
-  if (esFotoVertical && window.innerWidth <= 640) {
+  if (necesitaScroll && window.innerWidth <= 640) {
     const toast = document.createElement("div");
     toast.className = "mobile-scroll-toast";
     toast.innerHTML = `<i class="fa-solid fa-arrows-up-down"></i> Desliza la foto arriba o abajo`;
@@ -793,11 +792,16 @@ function configurarScrollImagenModal(img) {
   }
 }
 
-document.addEventListener("load", function (e) {
-  if (e.target && e.target.closest && e.target.closest(".modal-img")) {
-    configurarScrollImagenModal(e.target);
+function activarDeteccionModal() {
+  const imgModal = modalContent.querySelector(".modal-img img");
+  if (!imgModal) return;
+
+  if (imgModal.complete && imgModal.naturalWidth > 0) {
+    requestAnimationFrame(() => configurarScrollImagenModal(imgModal));
+  } else {
+    imgModal.addEventListener("load", () => configurarScrollImagenModal(imgModal), { once: true });
   }
-}, true);
+}
 
 // Inicializar cargando los datos guardados del usuario
 cargarEstado();
