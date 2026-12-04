@@ -308,9 +308,61 @@
   padding: 24px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 12px;
   overflow-y: auto;
+}
+
+/* Contenedor de colores dentro del Modal de Forros */
+.colors-scroll-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e3a8a;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.colors-scroll-hint i {
+  color: var(--accent);
+}
+
+.modal-forro-colors {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 8px;
+  min-height: 92px;
+  max-height: 165px;
+  overflow-y: auto;
+  padding: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  margin-bottom: 0;
+  flex-shrink: 0;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 #f1f5f9;
+}
+
+.modal-forro-colors::-webkit-scrollbar {
+  width: 5px;
+}
+
+.modal-forro-colors::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 99px;
+}
+
+.modal-forro-colors::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 99px;
 }
 
 @media (max-width: 640px) {
@@ -318,13 +370,14 @@
     display: flex;
     flex-direction: column;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .modal-img {
     width: 100%;
-    height: 300px;
-    min-height: 300px;
-    max-height: 300px;
+    height: 270px;
+    min-height: 270px;
+    max-height: 270px;
     flex-shrink: 0;
   }
 
@@ -335,9 +388,9 @@
   }
 
   .modal-img.scrollable {
-    height: 350px;
-    min-height: 350px;
-    max-height: 350px;
+    height: 310px;
+    min-height: 310px;
+    max-height: 310px;
     overflow-y: auto;
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
@@ -347,6 +400,16 @@
     width: 100%;
     height: auto;
     display: block;
+  }
+
+  .modal-details {
+    overflow-y: visible;
+    flex-shrink: 0;
+  }
+
+  .modal-forro-colors {
+    min-height: 105px;
+    max-height: 175px;
   }
 
   .mobile-scroll-toast {
@@ -818,12 +881,12 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: #f8fafc;
-  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
   color: #1e293b;
-  padding: 5px 10px;
+  padding: 6px 11px;
   border-radius: 99px;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.18s ease;
@@ -848,9 +911,9 @@
   background: #eff6ff;
   border: 1.5px dashed #93c5fd;
   color: var(--accent);
-  padding: 5px 10px;
+  padding: 6px 11px;
   border-radius: 99px;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.18s ease;
@@ -878,14 +941,15 @@
   background: #f8fafc;
   border: 1px dashed #cbd5e1;
   border-radius: 8px;
-  padding: 7px 10px;
-  font-size: 0.78rem;
+  padding: 8px 11px;
+  font-size: 0.8rem;
   color: #334155;
   margin-top: 0;
   margin-bottom: 10px;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
+  flex-shrink: 0;
 }
 
 .forro-actions {
@@ -1008,60 +1072,25 @@
     padding: 14px;
   }
 
-  header > div,
-  .header-content {
-    padding-left: 10px !important;
-    padding-right: 10px !important;
-  }
-
-  header .nav-links,
-  .nav-links {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    justify-content: space-between !important;
-    align-items: center !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-    gap: 2px !important;
-    padding: 4px !important;
-  }
-
-  header .nav-tab,
-  .nav-tab {
-    flex: 1 1 auto !important;
-    justify-content: center !important;
-    text-align: center !important;
-    white-space: nowrap !important;
-    font-size: 0.62rem !important;
-    padding: 6px 4px !important;
-    gap: 3px !important;
-  }
-
-  header .nav-tab i,
-  .nav-tab i {
-    font-size: 0.62rem !important;
-  }
-
   .filters-wrapper {
-    width: 100% !important;
-    max-width: 100vw !important;
-    box-sizing: border-box !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-    align-items: stretch !important;
+    width: 100%;
+    max-width: 100vw;
+    box-sizing: border-box;
+    padding-left: 0;
+    padding-right: 0;
+    align-items: stretch;
   }
 
   .categories {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    overflow-x: auto !important;
-    justify-content: flex-start !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
     gap: 8px;
-    padding: 4px 16px 8px 16px !important;
+    padding: 4px 16px 8px 16px;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
@@ -1069,8 +1098,8 @@
     display: none;
   }
   .chip {
-    flex: 0 0 auto !important;
-    white-space: nowrap !important;
+    flex: 0 0 auto;
+    white-space: nowrap;
   }
 
   .repuestos-selector-wrap {
@@ -1089,17 +1118,17 @@
   }
 
   .product-grid {
-    grid-template-columns: 1fr !important;
-    gap: 16px !important;
-    padding: 0 !important;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 0;
   }
 
   .card-img {
-    height: 210px !important;
+    height: 210px;
   }
 
   .forro-card-img {
-    height: 185px !important;
+    height: 185px;
   }
 
   .modal-details {

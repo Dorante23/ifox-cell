@@ -53,6 +53,77 @@ function guardarEstado() {
   localStorage.setItem("ifox_guia_comparar", JSON.stringify(guiaCompararMostrada));
 }
 
+function guardarFiltros() {
+  const filtros = {
+    categoriaActual,
+    condicionActual,
+    textoBusqueda,
+    modeloRepuestoActual,
+    tipoRepuestoActual,
+    textoBusquedaRepuesto,
+    marcaForroActual,
+    modeloForroActual,
+    textoBusquedaForro
+  };
+  localStorage.setItem("ifox_filtros", JSON.stringify(filtros));
+}
+
+function cargarFiltros() {
+  try {
+    const f = JSON.parse(localStorage.getItem("ifox_filtros"));
+    if (!f) return;
+
+    // 1. Filtros de Catálogo
+    if (f.categoriaActual) categoriaActual = f.categoriaActual;
+    if (f.condicionActual) condicionActual = f.condicionActual;
+    if (typeof f.textoBusqueda === "string") textoBusqueda = f.textoBusqueda;
+
+    categoryBtns.forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.category === categoriaActual);
+    });
+    conditionBtns.forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.condition === condicionActual);
+    });
+    if (searchInput) searchInput.value = textoBusqueda;
+
+    // 2. Filtros de Repuestos
+    if (f.modeloRepuestoActual) modeloRepuestoActual = f.modeloRepuestoActual;
+    if (f.tipoRepuestoActual) tipoRepuestoActual = f.tipoRepuestoActual;
+    if (typeof f.textoBusquedaRepuesto === "string") textoBusquedaRepuesto = f.textoBusquedaRepuesto;
+
+    const selectRep = document.getElementById("repuesto-modelo-select");
+    if (selectRep) {
+      const existeOpt = [...selectRep.options].some(o => o.value === modeloRepuestoActual);
+      if (!existeOpt) modeloRepuestoActual = "Todos";
+      selectRep.value = modeloRepuestoActual;
+    }
+    document.querySelectorAll(".rep-chip").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.reptipo === tipoRepuestoActual);
+    });
+    if (searchRepuestoInput) searchRepuestoInput.value = textoBusquedaRepuesto;
+
+    // 3. Filtros de Forros
+    if (f.marcaForroActual) marcaForroActual = f.marcaForroActual;
+    if (f.modeloForroActual) modeloForroActual = f.modeloForroActual;
+    if (typeof f.textoBusquedaForro === "string") textoBusquedaForro = f.textoBusquedaForro;
+
+    document.querySelectorAll(".forro-chip").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.forromarca === marcaForroActual);
+    });
+    cargarModelosForros();
+
+    const selectForro = document.getElementById("forro-modelo-select");
+    if (selectForro) {
+      const existeOptForro = [...selectForro.options].some(o => o.value === modeloForroActual);
+      if (!existeOptForro) modeloForroActual = "Todos";
+      selectForro.value = modeloForroActual;
+    }
+    if (searchForroInput) searchForroInput.value = textoBusquedaForro;
+  } catch (error) {
+    // Si hay algún dato corrupto, mantiene los valores por defecto
+  }
+}
+
 function cargarEstado() {
   try {
     const todosLosProductos = obtenerCatalogoCompleto();
@@ -298,6 +369,7 @@ function cargarModelosRepuestos() {
 
 function filtrarPorModeloRepuesto(modelo) {
   modeloRepuestoActual = modelo;
+  guardarFiltros();
   mostrarRepuestos();
 }
 
@@ -438,12 +510,15 @@ function cargarModelosForros() {
     f => marcaForroActual === "Todos" || f.marca === marcaForroActual
   );
 
+  const modelosUnicos = [...new Set(filtradosMarca.map(f => f.modelo))];
+
   select.innerHTML = `<option value="Todos">Todos los modelos disponibles</option>` +
-    filtradosMarca.map(f => `<option value="${f.modelo}">${f.modelo}</option>`).join("");
+    modelosUnicos.map(modelo => `<option value="${modelo}">${modelo}</option>`).join("");
 }
 
 function filtrarPorModeloForro(modelo) {
   modeloForroActual = modelo;
+  guardarFiltros();
   mostrarForros();
 }
 
@@ -487,6 +562,8 @@ function mostrarForros() {
   forrosGrid.innerHTML = filtrados.map(forro => {
     const indiceActivo = colorSeleccionadoForro[forro.id] ?? 0;
     const colorActivo = forro.colores[indiceActivo] || forro.colores[0];
+    const imagenActiva = colorActivo.imagen || forro.imagen;
+    const tieneFotoRealColor = !!colorActivo.imagen || indiceActivo === 0;
     const tieneVarios = forro.colores.length > 2;
     const estaExpandido = !!coloresExpandidosForro[forro.id];
 
@@ -515,10 +592,12 @@ function mostrarForros() {
       </button>
     ` : "";
 
-    const bloqueImagen = forro.imagen ? `
+    const bloqueImagen = imagenActiva ? `
       <div class="card-img forro-card-img" onclick="abrirModalForro(${forro.id})">
-        <span class="forro-ref-badge"><i class="fa-solid fa-image"></i> Diseño de referencia</span>
-        <img src="${forro.imagen}" alt="Forro ${forro.modelo}"
+        <span class="forro-ref-badge">
+          <i class="fa-solid fa-image"></i> ${tieneFotoRealColor ? "Foto real" : "Diseño de referencia"}
+        </span>
+        <img src="${imagenActiva}" alt="Forro ${forro.modelo} ${colorActivo.nombre}"
              onerror="this.outerHTML='<i class=\\'fa-solid fa-shield fallback-icon\\'></i>'">
         <span class="view-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Ver diseño</span>
       </div>
@@ -567,6 +646,8 @@ function abrirModalForro(forroId) {
 
   const indiceActivo = colorSeleccionadoForro[forro.id] ?? 0;
   const colorActivo = forro.colores[indiceActivo] || forro.colores[0];
+  const imagenActiva = colorActivo.imagen || forro.imagen;
+  const tieneMuchosColores = forro.colores.length > 4;
 
   const pillsColores = forro.colores.map((c, idx) => `
     <button type="button"
@@ -577,9 +658,16 @@ function abrirModalForro(forroId) {
     </button>
   `).join("");
 
-  const contenidoImg = forro.imagen
-    ? `<img src="${forro.imagen}" alt="Forro ${forro.modelo}" onerror="this.outerHTML='<i class=\\'fa-solid fa-shield fallback-icon\\'></i>'">`
+  const contenidoImg = imagenActiva
+    ? `<img src="${imagenActiva}" alt="Forro ${forro.modelo} ${colorActivo.nombre}" onerror="this.outerHTML='<i class=\\'fa-solid fa-shield fallback-icon\\'></i>'">`
     : `<i class="fa-solid fa-shield fallback-icon"></i>`;
+
+  const avisoScrollColores = tieneMuchosColores ? `
+    <div class="colors-scroll-hint">
+      <i class="fa-solid fa-arrows-up-down"></i>
+      <span>Desliza los colores arriba o abajo para ver todos (${forro.colores.length})</span>
+    </div>
+  ` : "";
 
   modalContent.innerHTML = `
     <button type="button" class="modal-close" onclick="cerrarModal()" aria-label="Cerrar">&times;</button>
@@ -589,9 +677,11 @@ function abrirModalForro(forroId) {
     <div class="modal-details">
       <span class="card-category">${forro.marca} • ${forro.estilo}</span>
       <h2>Forro ${forro.modelo}</h2>
-      <p style="font-size:0.84rem; color:#64748b;">Foto de referencia del diseño. Selecciona el color que deseas consultar:</p>
+      <p style="font-size:0.84rem; color:#64748b;">Selecciona el color que deseas consultar en tienda:</p>
 
-      <div class="forro-colors-list" style="max-height: 150px; overflow-y: auto; padding-right: 4px;">
+      ${avisoScrollColores}
+
+      <div class="modal-forro-colors">
         ${pillsColores}
       </div>
 
@@ -951,6 +1041,7 @@ categoryBtns.forEach(btn => {
     categoryBtns.forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     categoriaActual = btn.dataset.category;
+    guardarFiltros();
     mostrarProductos();
   });
 });
@@ -960,6 +1051,7 @@ conditionBtns.forEach(btn => {
     conditionBtns.forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     condicionActual = btn.dataset.condition;
+    guardarFiltros();
     mostrarProductos();
   });
 });
@@ -969,6 +1061,7 @@ document.querySelectorAll(".rep-chip").forEach(btn => {
     document.querySelectorAll(".rep-chip").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     tipoRepuestoActual = btn.dataset.reptipo;
+    guardarFiltros();
     mostrarRepuestos();
   });
 });
@@ -979,6 +1072,7 @@ document.querySelectorAll(".forro-chip").forEach(btn => {
     btn.classList.add("active");
     marcaForroActual = btn.dataset.forromarca;
     modeloForroActual = "Todos";
+    guardarFiltros();
     cargarModelosForros();
     mostrarForros();
   });
@@ -986,12 +1080,14 @@ document.querySelectorAll(".forro-chip").forEach(btn => {
 
 searchInput.addEventListener("input", (e) => {
   textoBusqueda = e.target.value;
+  guardarFiltros();
   mostrarProductos();
 });
 
 if (searchRepuestoInput) {
   searchRepuestoInput.addEventListener("input", (e) => {
     textoBusquedaRepuesto = e.target.value;
+    guardarFiltros();
     mostrarRepuestos();
   });
 }
@@ -999,6 +1095,7 @@ if (searchRepuestoInput) {
 if (searchForroInput) {
   searchForroInput.addEventListener("input", (e) => {
     textoBusquedaForro = e.target.value;
+    guardarFiltros();
     mostrarForros();
   });
 }
@@ -1043,7 +1140,7 @@ function configurarScrollImagenModal(img) {
 
   const proporcionImagen = img.naturalHeight / img.naturalWidth;
   const anchoCaja = box.clientWidth || (window.innerWidth <= 640 ? window.innerWidth - 32 : 360);
-  const altoCaja = box.clientHeight || (window.innerWidth <= 640 ? 300 : 380);
+  const altoCaja = box.clientHeight || (window.innerWidth <= 640 ? 270 : 380);
   const proporcionCaja = altoCaja / anchoCaja;
   const necesitaScroll = proporcionImagen > proporcionCaja * 1.05;
 
@@ -1075,13 +1172,14 @@ function activarDeteccionModal() {
   }
 }
 
-// Inicializar cargando los datos guardados del usuario
+// Inicializar cargando los datos y filtros guardados del usuario
 cargarEstado();
+cargarModelosRepuestos();
+cargarModelosForros();
+cargarFiltros();
 actualizarCarrito();
 actualizarBarraComparar();
 mostrarProductos();
-cargarModelosRepuestos();
 mostrarRepuestos();
-cargarModelosForros();
 mostrarForros();
 restaurarVistaGuardada();
