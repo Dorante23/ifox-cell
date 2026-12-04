@@ -11,6 +11,10 @@
   gap: 20px;
 }
 
+#forros-grid {
+  align-items: start;
+}
+
 .card {
   background: #ffffff;
   border: 1px solid #e2e8f0;
@@ -254,7 +258,6 @@
   display: none;
 }
 
-/* Vista normal: llena el cuadro completo sin espacios vacíos */
 .modal-img {
   background: #0f172a;
   height: 0;
@@ -270,7 +273,6 @@
   display: block;
 }
 
-/* Vista deslizable para fotos verticales: iguala la altura exacta del texto */
 .modal-img.scrollable {
   height: 0;
   min-height: 100%;
@@ -738,6 +740,181 @@
 }
 
 /* ==========================================
+   MÓDULO DE FORROS POR MODELO Y COLOR
+   ========================================== */
+.forro-card-img {
+  height: 175px;
+  background: #0f172a;
+}
+
+.forro-ref-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(15, 23, 42, 0.82);
+  color: #f8fafc;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 6px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.forro-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.forro-brand-tag {
+  background: #eff6ff;
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 6px;
+  text-transform: uppercase;
+}
+
+.forro-style-tag {
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+.forro-title {
+  font-size: 1.15rem;
+  color: var(--bg-dark);
+  margin-bottom: 4px;
+  cursor: pointer;
+}
+
+.forro-title:hover {
+  color: var(--accent);
+}
+
+.forro-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.forro-colors-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.color-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  color: #1e293b;
+  padding: 5px 10px;
+  border-radius: 99px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.color-pill:hover {
+  border-color: var(--accent);
+  background: #eff6ff;
+}
+
+.color-pill.selected {
+  background: var(--bg-dark);
+  color: #ffffff;
+  border-color: var(--bg-dark);
+  box-shadow: 0 3px 8px rgba(11, 37, 69, 0.2);
+}
+
+.color-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #eff6ff;
+  border: 1.5px dashed #93c5fd;
+  color: var(--accent);
+  padding: 5px 10px;
+  border-radius: 99px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.color-more-btn:hover {
+  background: #dbeafe;
+  border-color: var(--accent);
+}
+
+.color-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(15, 23, 42, 0.25);
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.color-pill.selected .color-dot {
+  border-color: #ffffff;
+}
+
+.forro-selected-bar {
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 0.78rem;
+  color: #334155;
+  margin-top: 0;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.forro-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-forro-ws {
+  flex: 1;
+  background: var(--whatsapp);
+  color: #ffffff;
+  border: none;
+  padding: 9px 10px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s;
+}
+
+.btn-forro-ws:hover {
+  background: var(--whatsapp-dark);
+}
+
+/* ==========================================
    SELECTOR DE NÚMEROS WHATSAPP (CONSULTAS)
    ========================================== */
 .ws-selector-box {
@@ -837,8 +1014,8 @@
     padding-right: 10px !important;
   }
 
-  header .nav-tabs,
-  .nav-tabs {
+  header .nav-links,
+  .nav-links {
     display: flex !important;
     flex-wrap: nowrap !important;
     justify-content: space-between !important;
@@ -856,14 +1033,14 @@
     justify-content: center !important;
     text-align: center !important;
     white-space: nowrap !important;
-    font-size: 0.67rem !important;
-    padding: 6px 5px !important;
+    font-size: 0.62rem !important;
+    padding: 6px 4px !important;
     gap: 3px !important;
   }
 
   header .nav-tab i,
   .nav-tab i {
-    font-size: 0.66rem !important;
+    font-size: 0.62rem !important;
   }
 
   .filters-wrapper {
@@ -919,6 +1096,10 @@
 
   .card-img {
     height: 210px !important;
+  }
+
+  .forro-card-img {
+    height: 185px !important;
   }
 
   .modal-details {

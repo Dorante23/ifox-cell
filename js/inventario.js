@@ -900,3 +900,604 @@ const REPUESTOS_IFOX = [
     imagen: "assets/img/camara-trasera-iphone14promax.jpeg"
   }
 ];
+
+// ==========================================
+// INVENTARIO DE FORROS POR MODELO Y COLOR
+// ==========================================
+const COLORES_SILICONE_BASE = [
+  { nombre: "Negro", hex: "#111827" },
+  { nombre: "Azul Marino", hex: "#1e3a8a" },
+  { nombre: "Azul Rey", hex: "#1d4ed8" },
+  { nombre: "Azul Gris", hex: "#94a3b8" },
+  { nombre: "Verde Menta", hex: "#a7f3d0" },
+  { nombre: "Morado", hex: "#a855f7" },
+  { nombre: "Rosa Pastel", hex: "#f9a8d4" },
+  { nombre: "Amarillo Neón", hex: "#bef264" },
+  { nombre: "Blanco / Arena", hex: "#f5f5f4" }
+];
+
+function coloresSilicone(nombrePrincipal, hexPrincipal) {
+  const resto = COLORES_SILICONE_BASE.filter(
+    c => c.nombre.toLowerCase() !== nombrePrincipal.toLowerCase()
+  );
+  return [{ nombre: nombrePrincipal, hex: hexPrincipal }, ...resto];
+}
+
+const FORROS_IFOX = [
+  // --- IPHONE ---
+  {
+    id: 301,
+    marca: "iPhone",
+    modelo: "iPhone 13",
+    estilo: "Silicone Case",
+    imagen: "assets/img/forro-iphone-13-silicone-amarillo-neon.jpeg",
+    colores: coloresSilicone("Amarillo Neón", "#bef264")
+  },
+  {
+    id: 302,
+    marca: "iPhone",
+    modelo: "iPhone 13 Pro",
+    estilo: "Silicone Case",
+    imagen: "assets/img/forro-iphone-13-pro-silicone-rosa.jpeg",
+    colores: coloresSilicone("Rosa Pastel", "#f9a8d4")
+  },
+  {
+    id: 303,
+    marca: "iPhone",
+    modelo: "iPhone 13 Pro Max",
+    estilo: "Silicone Case",
+    imagen: "assets/img/forro-iphone-13-pro-max-silicone-blanco.jpeg",
+    colores: coloresSilicone("Blanco / Arena", "#f8fafc")
+  },
+  {
+    id: 304,
+    marca: "iPhone",
+    modelo: "iPhone 14",
+    estilo: "Transparente Antishock",
+    imagen: "assets/img/forro-iphone-14-transparente.jpeg",
+    colores: [
+      { nombre: "Transparente Reforzado", hex: "#e2e8f0" }
+    ]
+  },
+  {
+    id: 305,
+    marca: "iPhone",
+    modelo: "iPhone 14",
+    estilo: "Glitter con Anillo Soporte",
+    imagen: "assets/img/forro-iphone-14-glitter-oro-rosa.jpeg",
+    colores: [
+      { nombre: "Glitter Oro Rosa", hex: "#d4a373" },
+      { nombre: "Glitter Plata", hex: "#cbd5e1" }
+    ]
+  },
+  {
+    id: 306,
+    marca: "iPhone",
+    modelo: "iPhone 14 Plus",
+    estilo: "Transparente Antishock",
+    imagen: "assets/img/forro-iphone-14-plus.jpeg",
+    colores: [
+      { nombre: "Transparente Reforzado", hex: "#e2e8f0" }
+    ]
+  },
+  {
+    id: 307,
+    marca: "iPhone",
+    modelo: "iPhone 14 Pro",
+    estilo: "Silicone Case",
+    imagen: "assets/img/forro-iphone-14-pro-silicone-gris-azul.jpeg",
+    colores: coloresSilicone("Azul Gris", "#475569")
+  },
+  {
+    id: 308,
+    marca: "iPhone",
+    modelo: "iPhone 14 Pro",
+    estilo: "Transparente Antishock",
+    imagen: "assets/img/forro-iphone-14-pro.jpeg",
+    colores: [
+      { nombre: "Transparente Reforzado", hex: "#e2e8f0" }
+    ]
+  },
+  {
+    id: 309,
+    marca: "iPhone",
+    modelo: "iPhone 14 Pro",
+    estilo: "MagSafe Aro Metálico",
+    imagen: "assets/img/forro-iphone-14-pro-magnetic.jpeg",
+    colores: [
+      { nombre: "MagSafe Morado Metálico", hex: "#581c87" },
+      { nombre: "MagSafe Negro", hex: "#111827" }
+    ]
+  },
+  {
+    id: 310,
+    marca: "iPhone",
+    modelo: "iPhone 14 Pro",
+    estilo: "Glitter con Anillo Soporte",
+    imagen: "assets/img/forro-iphone-14-pro-glitter-oro-rosa.jpeg",
+    colores: [
+      { nombre: "Glitter Oro Rosa", hex: "#d4a373" },
+      { nombre: "Glitter Plata", hex: "#cbd5e1" }
+    ]
+  },
+  {
+    id: 311,
+    marca: "iPhone",
+    modelo: "iPhone 14 Pro Max",
+    estilo: "Silicone Case",
+    imagen: "assets/img/forro-iphone-14-pro-max-silicone-morado.jpeg",
+    colores: coloresSilicone("Morado", "#a855f7")
+  },
+  {
+    id: 312,
+    marca: "iPhone",
+    modelo: "iPhone 14 Pro Max",
+    estilo: "Translúcido Borde Color",
+    imagen: "assets/img/forro-iphone-14-pro-max-morado.jpeg",
+    colores: [
+      { nombre: "Morado Mate", hex: "#7c3aed" }
+    ]
+  },
+  {
+    id: 313,
+    marca: "iPhone",
+    modelo: "iPhone 15",
+    estilo: "Silicone Case",
+    imagen: "assets/img/forro-iphone-15-silicone-arena.jpeg",
+    colores: coloresSilicone("Blanco / Arena", "#f5f5f4")
+  },
+  {
+    id: 314,
+    marca: "iPhone",
+    modelo: "iPhone 15",
+    estilo: "MagSafe Aro Metálico",
+    imagen: "assets/img/forro-iphone-15-magnetic.jpeg",
+    colores: [
+      { nombre: "MagSafe Morado Metálico", hex: "#581c87" },
+      { nombre: "MagSafe Negro", hex: "#111827" }
+    ]
+  },
+  {
+    id: 315,
+    marca: "iPhone",
+    modelo: "iPhone 15 Pro",
+    estilo: "Silicone Case",
+    imagen: "assets/img/forro-iphone-15-pro-silicone-azul.jpeg",
+    colores: coloresSilicone("Azul Rey", "#1d4ed8")
+  },
+  {
+    id: 316,
+    marca: "iPhone",
+    modelo: "iPhone 15 Pro Max",
+    estilo: "Silicone Case",
+    imagen: "assets/img/forro-iphone-15-pro-max-silicone-menta.jpeg",
+    colores: coloresSilicone("Verde Menta", "#bbf7d0")
+  },
+  {
+    id: 317,
+    marca: "iPhone",
+    modelo: "iPhone 15 Pro Max",
+    estilo: "Glitter con Anillo Soporte",
+    imagen: "assets/img/forro-iphone-15-pro-max-glitter-plata.jpeg",
+    colores: [
+      { nombre: "Glitter Plata", hex: "#cbd5e1" }
+    ]
+  },
+  {
+    id: 318,
+    marca: "iPhone",
+    modelo: "iPhone 16",
+    estilo: "Silicone Case",
+    imagen: "assets/img/forro-iphone-16-silicone-azul-gris.jpeg",
+    colores: coloresSilicone("Azul Gris", "#cbd5e1")
+  },
+  {
+    id: 319,
+    marca: "iPhone",
+    modelo: "iPhone 16",
+    estilo: "MagSafe Mate",
+    imagen: "assets/img/forro-iphone-16-magsafe-rosa.jpeg",
+    colores: [
+      { nombre: "Rosa MagSafe", hex: "#f472b6" }
+    ]
+  },
+  {
+    id: 320,
+    marca: "iPhone",
+    modelo: "iPhone 16",
+    estilo: "Glitter con Anillo Soporte",
+    imagen: "assets/img/forro-iphone-16-glitter-plata.jpeg",
+    colores: [
+      { nombre: "Glitter Plata", hex: "#cbd5e1" }
+    ]
+  },
+  {
+    id: 321,
+    marca: "iPhone",
+    modelo: "iPhone 16 Pro",
+    estilo: "Silicone Case",
+    imagen: "assets/img/forro-iphone-16-pro-silicone-negro.jpeg",
+    colores: coloresSilicone("Negro", "#111827")
+  },
+  {
+    id: 322,
+    marca: "iPhone",
+    modelo: "iPhone 16 Pro",
+    estilo: "MagSafe con Soporte",
+    imagen: "assets/img/forro-iphone-16-pro-soporte-blanco.jpeg",
+    colores: [
+      { nombre: "Translúcido Blanco", hex: "#f8fafc" }
+    ]
+  },
+  {
+    id: 323,
+    marca: "iPhone",
+    modelo: "iPhone 16 Pro",
+    estilo: "Glitter con Anillo Soporte",
+    imagen: "assets/img/forro-iphone-16-pro-glitter-plata.jpeg",
+    colores: [
+      { nombre: "Glitter Plata", hex: "#cbd5e1" }
+    ]
+  },
+  {
+    id: 324,
+    marca: "iPhone",
+    modelo: "iPhone 16 Pro Max",
+    estilo: "Transparente Antishock",
+    imagen: "assets/img/forro-iphone-16-pro-max-transparente.jpeg",
+    colores: [
+      { nombre: "Transparente Reforzado", hex: "#e2e8f0" }
+    ]
+  },
+  {
+    id: 325,
+    marca: "iPhone",
+    modelo: "iPhone 16 Pro Max",
+    estilo: "Tarjetero Transparente",
+    imagen: "assets/img/forro-iphone-16-pro-max-tarjetero.jpeg",
+    colores: [
+      { nombre: "Transparente Borde Blanco", hex: "#f8fafc" }
+    ]
+  },
+  {
+    id: 326,
+    marca: "iPhone",
+    modelo: "iPhone 16 Pro Max",
+    estilo: "Glitter con Anillo Soporte",
+    imagen: "assets/img/forro-iphone-16-pro-max-glitter-plata.jpeg",
+    colores: [
+      { nombre: "Glitter Plata", hex: "#cbd5e1" }
+    ]
+  },
+  {
+    id: 327,
+    marca: "iPhone",
+    modelo: "iPhone 17 Pro",
+    estilo: "MagSafe Aro Metálico",
+    imagen: "assets/img/forro-iphone-17-pro-magnetic.jpeg",
+    colores: [
+      { nombre: "MagSafe Cobrizo / Dorado", hex: "#b45309" }
+    ]
+  },
+  {
+    id: 328,
+    marca: "iPhone",
+    modelo: "iPhone 17 Pro",
+    estilo: "MagSafe Mate",
+    imagen: "assets/img/forro-iphone-17-pro-magsafe-morado.jpeg",
+    colores: [
+      { nombre: "Morado Mate", hex: "#7e22ce" }
+    ]
+  },
+  {
+    id: 329,
+    marca: "iPhone",
+    modelo: "iPhone 17 Pro Max / 18 Pro Max",
+    modelos: ["iPhone 17 Pro Max", "iPhone 18 Pro Max"],
+    estilo: "MagSafe Mate",
+    imagen: "assets/img/forro-iphone-17-pro-max-magsafe-verde.jpeg",
+    colores: [
+      { nombre: "Verde Bosque Mate", hex: "#15803d" }
+    ]
+  },
+  {
+    id: 330,
+    marca: "iPhone",
+    modelo: "iPhone 17 Pro Max / 18 Pro Max",
+    modelos: ["iPhone 17 Pro Max", "iPhone 18 Pro Max"],
+    estilo: "MagSafe con Soporte",
+    imagen: "assets/img/forro-iphone-17-pro-max-soporte-naranja.jpeg",
+    colores: [
+      { nombre: "Translúcido Naranja", hex: "#f97316" }
+    ]
+  },
+  {
+    id: 331,
+    marca: "iPhone",
+    modelo: "iPhone 17 Pro Max / 18 Pro Max",
+    modelos: ["iPhone 17 Pro Max", "iPhone 18 Pro Max"],
+    estilo: "Tarjetero Transparente",
+    imagen: "assets/img/forro-iphone-17-pro-max-tarjetero.jpeg",
+    colores: [
+      { nombre: "Transparente", hex: "#e2e8f0" }
+    ]
+  },
+
+  // --- SAMSUNG ---
+  {
+    id: 332,
+    marca: "Samsung",
+    modelo: "Samsung Galaxy S22",
+    estilo: "Transparente Degradado",
+    imagen: "assets/img/forro-samsung-s22.jpeg",
+    colores: [
+      { nombre: "Degradado Morado", hex: "#7e22ce" }
+    ]
+  },
+  {
+    id: 333,
+    marca: "Samsung",
+    modelo: "Samsung Galaxy S22 Ultra",
+    estilo: "Transparente Borde Color",
+    imagen: "assets/img/forro-samsung-s22-ultra.jpeg",
+    colores: [
+      { nombre: "Borde Morado", hex: "#7c3aed" }
+    ]
+  },
+  {
+    id: 334,
+    marca: "Samsung",
+    modelo: "Samsung Galaxy S23 Ultra 5G",
+    estilo: "Transparente Degradado",
+    imagen: "assets/img/forro-samsung-s23-ultra.jpeg",
+    colores: [
+      { nombre: "Degradado Verde", hex: "#16a34a" }
+    ]
+  },
+  {
+    id: 335,
+    marca: "Samsung",
+    modelo: "Samsung Galaxy S24 Ultra",
+    estilo: "Transparente Antishock",
+    imagen: "assets/img/forro-samsung-s24-ultra.jpeg",
+    colores: [
+      { nombre: "Borde Morado", hex: "#8b5cf6" }
+    ]
+  },
+  {
+    id: 336,
+    marca: "Samsung",
+    modelo: "Samsung Galaxy S25 Ultra",
+    estilo: "MagSafe Mate",
+    imagen: "assets/img/forro-samsung-s25-ultra.jpeg",
+    colores: [
+      { nombre: "Vinotinto MagSafe", hex: "#7f1d1d" }
+    ]
+  },
+  {
+    id: 337,
+    marca: "Samsung",
+    modelo: "Samsung Galaxy A07",
+    estilo: "Transparente Antishock",
+    imagen: "assets/img/forro-samsung-a07.jpeg",
+    colores: [
+      { nombre: "Transparente", hex: "#e2e8f0" }
+    ]
+  },
+  {
+    id: 338,
+    marca: "Samsung",
+    modelo: "Samsung Galaxy A12",
+    estilo: "Transparente Borde Color",
+    imagen: "assets/img/forro-samsung-a12.jpeg",
+    colores: [
+      { nombre: "Borde Fucsia", hex: "#db2777" }
+    ]
+  },
+  {
+    id: 339,
+    marca: "Samsung",
+    modelo: "Samsung Galaxy A13 4G",
+    estilo: "Transparente Borde Color",
+    imagen: "assets/img/forro-samsung-a13-4g-azul.jpeg",
+    colores: [
+      { nombre: "Borde Azul", hex: "#2563eb" },
+      { nombre: "Borde Humo / Gris", hex: "#475569" }
+    ]
+  },
+  {
+    id: 340,
+    marca: "Samsung",
+    modelo: "Samsung Galaxy A21s",
+    estilo: "Transparente Borde Color",
+    imagen: "assets/img/forro-samsung-a21s.jpeg",
+    colores: [
+      { nombre: "Borde Azul", hex: "#2563eb" }
+    ]
+  },
+  {
+    id: 341,
+    marca: "Samsung",
+    modelo: "Samsung Galaxy A34",
+    estilo: "Transparente Borde Color",
+    imagen: "assets/img/forro-samsung-a34.jpeg",
+    colores: [
+      { nombre: "Borde Azul", hex: "#2563eb" }
+    ]
+  },
+  {
+    id: 342,
+    marca: "Samsung",
+    modelo: "Samsung Galaxy A56",
+    estilo: "Transparente Glitter",
+    imagen: "assets/img/forro-samsung-a56.jpeg",
+    colores: [
+      { nombre: "Glitter Amarillo / Verde", hex: "#eab308" }
+    ]
+  },
+
+  // --- XIAOMI / REDMI / POCO ---
+  {
+    id: 343,
+    marca: "Xiaomi / Redmi",
+    modelo: "Redmi Note 9",
+    estilo: "Transparente Antishock",
+    imagen: "assets/img/forro-redmi-note-9.jpeg",
+    colores: [
+      { nombre: "Transparente Humo", hex: "#334155" }
+    ]
+  },
+  {
+    id: 344,
+    marca: "Xiaomi / Redmi",
+    modelo: "Redmi Note 12 4G",
+    estilo: "Silicone Cover",
+    imagen: "assets/img/forro-redmi-note-12-4g.jpeg",
+    colores: [
+      { nombre: "Verde Menta", hex: "#6ee7b7" }
+    ]
+  },
+  {
+    id: 345,
+    marca: "Xiaomi / Redmi",
+    modelo: "Redmi Note 13 4G",
+    estilo: "Transparente Borde Color",
+    imagen: "assets/img/forro-redmi-note-13-4g.jpeg",
+    colores: [
+      { nombre: "Borde Rosa", hex: "#f472b6" }
+    ]
+  },
+  {
+    id: 346,
+    marca: "Xiaomi / Redmi",
+    modelo: "Redmi Note 13 4G (Con Soporte)",
+    estilo: "Transparente con Soporte",
+    imagen: "assets/img/forro-redmi-note-13-4g-borde.jpeg",
+    colores: [
+      { nombre: "Borde Rosa con Soporte", hex: "#ec4899" }
+    ]
+  },
+  {
+    id: 347,
+    marca: "Xiaomi / Redmi",
+    modelo: "Redmi Note 13 Pro 4G",
+    estilo: "Silicone Cover",
+    imagen: "assets/img/forro-redmi-note-13-pro-4g.jpeg",
+    colores: [
+      { nombre: "Turquesa", hex: "#2dd4bf" }
+    ]
+  },
+  {
+    id: 348,
+    marca: "Xiaomi / Redmi",
+    modelo: "Redmi Note 14 5G",
+    estilo: "Transparente Antishock",
+    imagen: "assets/img/forro-redmi-note-14-5g.jpeg",
+    colores: [
+      { nombre: "Transparente", hex: "#e2e8f0" }
+    ]
+  },
+  {
+    id: 349,
+    marca: "Xiaomi / Redmi",
+    modelo: "Redmi Note 14 Pro 4G",
+    estilo: "Transparente Antishock",
+    imagen: "assets/img/forro-redmi-note-14-pro-4g.jpeg",
+    colores: [
+      { nombre: "Transparente", hex: "#e2e8f0" }
+    ]
+  },
+  {
+    id: 350,
+    marca: "Xiaomi / Redmi",
+    modelo: "Redmi 12",
+    estilo: "Silicone Cover",
+    imagen: "assets/img/forro-redmi-12.jpeg",
+    colores: [
+      { nombre: "Lila Claro", hex: "#c4b5fd" }
+    ]
+  },
+  {
+    id: 351,
+    marca: "Xiaomi / Redmi",
+    modelo: "Redmi 12C",
+    estilo: "Silicone Cover",
+    imagen: "assets/img/forro-redmi-12c-silicone.jpeg",
+    colores: [
+      { nombre: "Azul Cielo", hex: "#38bdf8" }
+    ]
+  },
+  {
+    id: 352,
+    marca: "Xiaomi / Redmi",
+    modelo: "Redmi 12C / Redmi 11A / Realme C55",
+    modelos: ["Redmi 12C", "Redmi 11A", "Realme C55"],
+    estilo: "Transparente Borde Neón",
+    imagen: "assets/img/forro-redmi-12c-11a-c55.jpeg",
+    colores: [
+      { nombre: "Verde Neón", hex: "#84cc16" }
+    ]
+  },
+  {
+    id: 353,
+    marca: "Xiaomi / Redmi",
+    modelo: "Redmi 13C",
+    estilo: "Silicone Cover",
+    imagen: "assets/img/forro-redmi-13c.jpeg",
+    colores: [
+      { nombre: "Negro", hex: "#111827" }
+    ]
+  },
+  {
+    id: 354,
+    marca: "Xiaomi / Redmi",
+    modelo: "POCO X3",
+    estilo: "Silicone Cover",
+    imagen: "assets/img/forro-poco-x3.jpeg",
+    colores: [
+      { nombre: "Negro", hex: "#111827" }
+    ]
+  },
+
+  // --- HONOR Y OTROS ---
+  {
+    id: 355,
+    marca: "Honor",
+    modelo: "Honor X6c",
+    estilo: "Silicone Cover",
+    imagen: "assets/img/forro-honor-x6c.jpeg",
+    colores: [
+      { nombre: "Rosa / Salmón", hex: "#fda4af" }
+    ]
+  },
+  {
+    id: 356,
+    marca: "Honor",
+    modelo: "Honor X7a",
+    estilo: "Space II Collection",
+    imagen: "assets/img/forro-honor-x7a.jpeg",
+    colores: [
+      { nombre: "Lila Mate", hex: "#c084fc" }
+    ]
+  },
+  {
+    id: 357,
+    marca: "Honor",
+    modelo: "Honor X8b",
+    estilo: "Transparente con Soporte",
+    imagen: "assets/img/forro-honor-x8b.jpeg",
+    colores: [
+      { nombre: "Transparente", hex: "#e2e8f0" }
+    ]
+  },
+  {
+    id: 358,
+    marca: "Tecno",
+    modelo: "Tecno Spark 20",
+    estilo: "Transparente con Soporte",
+    imagen: "assets/img/forro-tecno-spark-20.jpeg",
+    colores: [
+      { nombre: "Borde Verde", hex: "#4ade80" }
+    ]
+  }
+];

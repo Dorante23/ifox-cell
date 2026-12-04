@@ -7,12 +7,18 @@ let textoBusqueda = "";
 let modeloRepuestoActual = "Todos";
 let tipoRepuestoActual = "Todos";
 let textoBusquedaRepuesto = "";
+let marcaForroActual = "Todos";
+let modeloForroActual = "Todos";
+let textoBusquedaForro = "";
+let colorSeleccionadoForro = {};
+let coloresExpandidosForro = {};
 let mensajeConsultaPendiente = "";
 
 const grid = document.getElementById("product-grid");
 const searchInput = document.getElementById("search-input");
 const searchRepuestoInput = document.getElementById("search-repuesto-input");
-const categoryBtns = document.querySelectorAll(".chip:not(.rep-chip)");
+const searchForroInput = document.getElementById("search-forro-input");
+const categoryBtns = document.querySelectorAll(".chip:not(.rep-chip):not(.forro-chip)");
 const conditionBtns = document.querySelectorAll(".cond-chip");
 const productModal = document.getElementById("product-modal");
 const modalContent = document.getElementById("modal-content");
@@ -53,6 +59,7 @@ function cargarEstado() {
     const carritoGuardado = JSON.parse(localStorage.getItem("ifox_carrito")) || [];
     carrito = carritoGuardado
       .map(item => {
+        if (item.esForro) return item;
         const prodActual = todosLosProductos.find(p => p.id === item.id);
         return prodActual ? { ...prodActual, cantidad: item.cantidad } : null;
       })
@@ -98,11 +105,12 @@ function consultarGeneral() {
   abrirSelectorWhatsApp("Hola *IFOX CELL*, me gustaría hacer una consulta.");
 }
 
-// Cambiar entre Catálogo, Repuestos, Servicio Técnico y Conócenos
+// Cambiar entre Catálogo, Repuestos, Forros, Servicio Técnico y Conócenos
 function cambiarVista(vista, hacerScroll = true) {
   const vistas = {
     catalogo: document.getElementById("vista-catalogo"),
     repuestos: document.getElementById("vista-repuestos"),
+    forros: document.getElementById("vista-forros"),
     servicio: document.getElementById("vista-servicio"),
     conocenos: document.getElementById("vista-conocenos")
   };
@@ -419,6 +427,233 @@ function cotizarRepuestoInstalado(id) {
   abrirSelectorWhatsApp(mensaje);
 }
 
+// ==========================================
+// LÓGICA DEL MÓDULO DE FORROS POR MODELO
+// ==========================================
+function cargarModelosForros() {
+  const select = document.getElementById("forro-modelo-select");
+  if (!select || typeof FORROS_IFOX === "undefined") return;
+
+  const filtradosMarca = FORROS_IFOX.filter(
+    f => marcaForroActual === "Todos" || f.marca === marcaForroActual
+  );
+
+  select.innerHTML = `<option value="Todos">Todos los modelos disponibles</option>` +
+    filtradosMarca.map(f => `<option value="${f.modelo}">${f.modelo}</option>`).join("");
+}
+
+function filtrarPorModeloForro(modelo) {
+  modeloForroActual = modelo;
+  mostrarForros();
+}
+
+function seleccionarColorForro(forroId, indexColor, actualizarModal = false) {
+  colorSeleccionadoForro[forroId] = indexColor;
+  mostrarForros();
+  if (actualizarModal) {
+    abrirModalForro(forroId);
+  }
+}
+
+function toggleColoresForro(forroId) {
+  coloresExpandidosForro[forroId] = !coloresExpandidosForro[forroId];
+  mostrarForros();
+}
+
+function mostrarForros() {
+  const forrosGrid = document.getElementById("forros-grid");
+  if (!forrosGrid || typeof FORROS_IFOX === "undefined") return;
+
+  const termino = normalizarTexto(textoBusquedaForro);
+
+  const filtrados = FORROS_IFOX.filter(f => {
+    const coincideMarca = marcaForroActual === "Todos" || f.marca === marcaForroActual;
+    const coincideModelo = modeloForroActual === "Todos" || f.modelo === modeloForroActual;
+    const coincideColor = f.colores.some(c => normalizarTexto(c.nombre).includes(termino));
+    const coincideTxt =
+      normalizarTexto(f.modelo).includes(termino) ||
+      normalizarTexto(f.marca).includes(termino) ||
+      normalizarTexto(f.estilo).includes(termino) ||
+      coincideColor;
+
+    return coincideMarca && coincideModelo && coincideTxt;
+  });
+
+  if (filtrados.length === 0) {
+    forrosGrid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:#64748b; padding:30px 0;">No hay forros registrados con ese filtro.</p>`;
+    return;
+  }
+
+  forrosGrid.innerHTML = filtrados.map(forro => {
+    const indiceActivo = colorSeleccionadoForro[forro.id] ?? 0;
+    const colorActivo = forro.colores[indiceActivo] || forro.colores[0];
+    const tieneVarios = forro.colores.length > 2;
+    const estaExpandido = !!coloresExpandidosForro[forro.id];
+
+    let indicesVisibles = forro.colores.map((_, idx) => idx);
+    if (tieneVarios && !estaExpandido) {
+      indicesVisibles = indiceActivo >= 2 ? [0, indiceActivo] : [0, 1];
+    }
+
+    const pillsColores = indicesVisibles.map(idx => {
+      const c = forro.colores[idx];
+      return `
+        <button type="button"
+                class="color-pill ${idx === indiceActivo ? "selected" : ""}"
+                onclick="seleccionarColorForro(${forro.id}, ${idx})">
+          <span class="color-dot" style="background: ${c.hex};"></span>
+          <span>${c.nombre}</span>
+        </button>
+      `;
+    }).join("");
+
+    const botonExpandir = tieneVarios ? `
+      <button type="button" class="color-more-btn" onclick="toggleColoresForro(${forro.id})">
+        ${estaExpandido
+          ? `Menos <i class="fa-solid fa-chevron-up"></i>`
+          : `+${forro.colores.length - 2} colores <i class="fa-solid fa-chevron-down"></i>`}
+      </button>
+    ` : "";
+
+    const bloqueImagen = forro.imagen ? `
+      <div class="card-img forro-card-img" onclick="abrirModalForro(${forro.id})">
+        <span class="forro-ref-badge"><i class="fa-solid fa-image"></i> Diseño de referencia</span>
+        <img src="${forro.imagen}" alt="Forro ${forro.modelo}"
+             onerror="this.outerHTML='<i class=\\'fa-solid fa-shield fallback-icon\\'></i>'">
+        <span class="view-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Ver diseño</span>
+      </div>
+    ` : "";
+
+    return `
+      <article class="card forro-card">
+        ${bloqueImagen}
+        <div class="card-body">
+          <div class="forro-card-header">
+            <span class="forro-brand-tag">${forro.marca}</span>
+            <span class="forro-style-tag">${forro.estilo}</span>
+          </div>
+
+          <h3 class="forro-title" onclick="abrirModalForro(${forro.id})">${forro.modelo}</h3>
+          <p class="forro-subtitle">Toca un color para seleccionarlo:</p>
+
+          <div class="forro-colors-list">
+            ${pillsColores}
+            ${botonExpandir}
+          </div>
+
+          <div class="forro-selected-bar">
+            <span class="color-dot" style="background: ${colorActivo.hex};"></span>
+            <span>Elegido: <strong>${colorActivo.nombre}</strong></span>
+          </div>
+
+          <div class="forro-actions">
+            <button type="button" class="btn-forro-ws" onclick="consultarForroWhatsApp(${forro.id})">
+              <i class="fa-brands fa-whatsapp"></i> Consultar color
+            </button>
+            <button type="button" class="btn-add" onclick="agregarForroAlCarrito(${forro.id})">
+              <i class="fa-solid fa-plus"></i> Pedir
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function abrirModalForro(forroId) {
+  if (typeof FORROS_IFOX === "undefined") return;
+  const forro = FORROS_IFOX.find(f => f.id === forroId);
+  if (!forro) return;
+
+  const indiceActivo = colorSeleccionadoForro[forro.id] ?? 0;
+  const colorActivo = forro.colores[indiceActivo] || forro.colores[0];
+
+  const pillsColores = forro.colores.map((c, idx) => `
+    <button type="button"
+            class="color-pill ${idx === indiceActivo ? "selected" : ""}"
+            onclick="seleccionarColorForro(${forro.id}, ${idx}, true)">
+      <span class="color-dot" style="background: ${c.hex};"></span>
+      <span>${c.nombre}</span>
+    </button>
+  `).join("");
+
+  const contenidoImg = forro.imagen
+    ? `<img src="${forro.imagen}" alt="Forro ${forro.modelo}" onerror="this.outerHTML='<i class=\\'fa-solid fa-shield fallback-icon\\'></i>'">`
+    : `<i class="fa-solid fa-shield fallback-icon"></i>`;
+
+  modalContent.innerHTML = `
+    <button type="button" class="modal-close" onclick="cerrarModal()" aria-label="Cerrar">&times;</button>
+    <div class="modal-img" style="background: #0f172a;">
+      ${contenidoImg}
+    </div>
+    <div class="modal-details">
+      <span class="card-category">${forro.marca} • ${forro.estilo}</span>
+      <h2>Forro ${forro.modelo}</h2>
+      <p style="font-size:0.84rem; color:#64748b;">Foto de referencia del diseño. Selecciona el color que deseas consultar:</p>
+
+      <div class="forro-colors-list" style="max-height: 150px; overflow-y: auto; padding-right: 4px;">
+        ${pillsColores}
+      </div>
+
+      <div class="forro-selected-bar" style="margin-top: 0;">
+        <span class="color-dot" style="background: ${colorActivo.hex};"></span>
+        <span>Color seleccionado: <strong>${colorActivo.nombre}</strong></span>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-direct-ws" onclick="cerrarModal(); consultarForroWhatsApp(${forro.id});">
+          <i class="fa-brands fa-whatsapp"></i> Consultar disponibilidad por WhatsApp
+        </button>
+        <button type="button" class="btn-modal-cart" onclick="cerrarModal(); agregarForroAlCarrito(${forro.id});">
+          <i class="fa-solid fa-cart-plus"></i> Agregar a mi lista de pedido
+        </button>
+      </div>
+    </div>
+  `;
+
+  productModal.classList.add("open");
+  activarDeteccionModal();
+}
+
+function consultarForroWhatsApp(forroId) {
+  if (typeof FORROS_IFOX === "undefined") return;
+  const forro = FORROS_IFOX.find(f => f.id === forroId);
+  if (!forro) return;
+
+  const indiceActivo = colorSeleccionadoForro[forro.id] ?? 0;
+  const colorActivo = forro.colores[indiceActivo] || forro.colores[0];
+
+  const mensaje = `Hola *IFOX CELL*, me interesa un forro para *${forro.modelo}* (${forro.estilo}) en color *${colorActivo.nombre}*. ¿Lo tienen disponible en tienda?`;
+  abrirSelectorWhatsApp(mensaje);
+}
+
+function agregarForroAlCarrito(forroId) {
+  if (typeof FORROS_IFOX === "undefined") return;
+  const forro = FORROS_IFOX.find(f => f.id === forroId);
+  if (!forro) return;
+
+  const indiceActivo = colorSeleccionadoForro[forro.id] ?? 0;
+  const colorActivo = forro.colores[indiceActivo] || forro.colores[0];
+  const idUnico = `forro-${forro.id}-${indiceActivo}`;
+
+  const existente = carrito.find(item => item.id === idUnico);
+  if (existente) {
+    existente.cantidad++;
+  } else {
+    carrito.push({
+      id: idUnico,
+      esForro: true,
+      nombre: `Forro ${forro.modelo} (${colorActivo.nombre})`,
+      precio: 0,
+      cantidad: 1
+    });
+  }
+
+  guardarEstado();
+  actualizarCarrito();
+  cartOverlay.classList.add("open");
+}
+
 // Lógica del Comparador de Equipos
 function toggleComparar(id) {
   if (listaComparar.includes(id)) {
@@ -668,6 +903,7 @@ function actualizarCarrito() {
 
   cartItemsContainer.innerHTML = carrito.map(item => {
     const subtotalTexto = item.precio > 0 ? `$${item.precio * item.cantidad}` : "Precio por consultar";
+    const idParam = typeof item.id === "string" ? `'${item.id}'` : item.id;
     return `
       <div class="cart-item">
         <div class="cart-item-info">
@@ -675,9 +911,9 @@ function actualizarCarrito() {
           <span>${subtotalTexto}</span>
         </div>
         <div class="qty-controls">
-          <button type="button" class="qty-btn" onclick="cambiarCantidad(${item.id}, -1)">-</button>
+          <button type="button" class="qty-btn" onclick="cambiarCantidad(${idParam}, -1)">-</button>
           <strong>${item.cantidad}</strong>
-          <button type="button" class="qty-btn" onclick="cambiarCantidad(${item.id}, 1)">+</button>
+          <button type="button" class="qty-btn" onclick="cambiarCantidad(${idParam}, 1)">+</button>
         </div>
       </div>
     `;
@@ -737,6 +973,17 @@ document.querySelectorAll(".rep-chip").forEach(btn => {
   });
 });
 
+document.querySelectorAll(".forro-chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".forro-chip").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    marcaForroActual = btn.dataset.forromarca;
+    modeloForroActual = "Todos";
+    cargarModelosForros();
+    mostrarForros();
+  });
+});
+
 searchInput.addEventListener("input", (e) => {
   textoBusqueda = e.target.value;
   mostrarProductos();
@@ -746,6 +993,13 @@ if (searchRepuestoInput) {
   searchRepuestoInput.addEventListener("input", (e) => {
     textoBusquedaRepuesto = e.target.value;
     mostrarRepuestos();
+  });
+}
+
+if (searchForroInput) {
+  searchForroInput.addEventListener("input", (e) => {
+    textoBusquedaForro = e.target.value;
+    mostrarForros();
   });
 }
 
@@ -828,4 +1082,6 @@ actualizarBarraComparar();
 mostrarProductos();
 cargarModelosRepuestos();
 mostrarRepuestos();
+cargarModelosForros();
+mostrarForros();
 restaurarVistaGuardada();

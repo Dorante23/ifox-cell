@@ -31,6 +31,9 @@
       <button type="button" class="nav-tab" data-vista="repuestos" onclick="cambiarVista('repuestos')">
         <i class="fa-solid fa-microchip"></i> Repuestos
       </button>
+      <button type="button" class="nav-tab" data-vista="forros" onclick="cambiarVista('forros')">
+        <i class="fa-solid fa-shield"></i> Forros
+      </button>
       <button type="button" class="nav-tab" data-vista="servicio" onclick="cambiarVista('servicio')">
         <i class="fa-solid fa-screwdriver-wrench"></i> Servicio Técnico
       </button>
@@ -91,27 +94,61 @@
           <option value="Todos">Todos los modelos disponibles</option>
         </select>
       </div>
-       <div class="search-box">
-      <i class="fa-solid fa-magnifying-glass"></i>
-      <input type="text" id="search-repuesto-input" placeholder="Buscar repuesto (ej. flex, antena, batería, iPhone 13...)">
-    </div>
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="search-repuesto-input" placeholder="Buscar repuesto (ej. flex, antena, batería, iPhone 13...)">
+      </div>
     </section>
 
     <section class="filters-wrapper">
       <nav class="categories" aria-label="Categorías de repuestos">
-      <button type="button" class="chip rep-chip active" data-reptipo="Todos">Todos</button>
-      <button type="button" class="chip rep-chip" data-reptipo="Pantalla">Pantallas</button>
-      <button type="button" class="chip rep-chip" data-reptipo="Batería">Baterías</button>
-      <button type="button" class="chip rep-chip" data-reptipo="Cámara">Cámaras</button>
-      <button type="button" class="chip rep-chip" data-reptipo="Flex">Flex y Carga</button>
-      <button type="button" class="chip rep-chip" data-reptipo="Antena">Antenas</button>
-      <button type="button" class="chip rep-chip" data-reptipo="Altavoz">Audio / Altavoz</button>
-      <button type="button" class="chip rep-chip" data-reptipo="Otros">Otros repuestos</button>
-    </nav>
+        <button type="button" class="chip rep-chip active" data-reptipo="Todos">Todos</button>
+        <button type="button" class="chip rep-chip" data-reptipo="Pantalla">Pantallas</button>
+        <button type="button" class="chip rep-chip" data-reptipo="Batería">Baterías</button>
+        <button type="button" class="chip rep-chip" data-reptipo="Cámara">Cámaras</button>
+        <button type="button" class="chip rep-chip" data-reptipo="Flex">Flex y Carga</button>
+        <button type="button" class="chip rep-chip" data-reptipo="Antena">Antenas</button>
+        <button type="button" class="chip rep-chip" data-reptipo="Altavoz">Audio / Altavoz</button>
+        <button type="button" class="chip rep-chip" data-reptipo="Otros">Otros repuestos</button>
+      </nav>
     </section>
 
     <div class="container">
       <div class="product-grid" id="repuestos-grid"></div>
+    </div>
+  </div>
+
+  <!-- MÓDULO 1.8: FORROS POR MODELO Y COLOR -->
+  <div id="vista-forros" class="hidden">
+    <section class="hero">
+      <h2>Forros Disponibles por Modelo y Color</h2>
+      <p>Elige la marca o modelo de tu teléfono y selecciona el color que deseas consultar en tienda.</p>
+
+      <div class="repuestos-selector-wrap">
+        <label for="forro-modelo-select"><i class="fa-solid fa-mobile-screen-button"></i> Elige el modelo:</label>
+        <select id="forro-modelo-select" onchange="filtrarPorModeloForro(this.value)">
+          <option value="Todos">Todos los modelos disponibles</option>
+        </select>
+      </div>
+
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="search-forro-input" placeholder="Buscar modelo o color (ej. iPhone 13, Samsung, rojo, MagSafe...)">
+      </div>
+    </section>
+
+    <section class="filters-wrapper">
+      <nav class="categories" aria-label="Marcas de forros">
+        <button type="button" class="chip forro-chip active" data-forromarca="Todos">Todos</button>
+        <button type="button" class="chip forro-chip" data-forromarca="iPhone">iPhone</button>
+        <button type="button" class="chip forro-chip" data-forromarca="Samsung">Samsung</button>
+        <button type="button" class="chip forro-chip" data-forromarca="Xiaomi / Redmi">Xiaomi / Redmi</button>
+        <button type="button" class="chip forro-chip" data-forromarca="Honor">Honor</button>
+      </nav>
+    </section>
+
+    <div class="container">
+      <div class="product-grid forros-grid" id="forros-grid"></div>
     </div>
   </div>
 
